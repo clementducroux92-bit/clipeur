@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Clipeur – TikTok</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:600px;margin:12vh auto;padding:0 16px;line-height:1.6;color:#1a1a1a;background:#fff}a{color:#d6204a}</style></head>
+<body>
+<h1>▶ Clipeur</h1>
+<p>Connexion TikTok : retour vers Clipeur sur ton ordinateur…<br>
+<small>(Returning the TikTok authorization to the Clipeur app running on your computer.)</small></p>
+<p><a id="go" href="http://localhost:8000/">Si rien ne se passe, clique ici.</a></p>
+<p><small>Clipeur doit être lancé sur cet ordinateur (start.bat).</small></p>
+<script>
+  // TikTok renvoie ici ?code=…&state=… : on transmet tel quel au site Clipeur de l'ordinateur.
+  var target = "http://localhost:8000/auth/tiktok/callback" + location.search;
+  document.getElementById("go").href = target;
+  if (location.search.length > 1) location.replace(target);
+</script>
+</body></html>
